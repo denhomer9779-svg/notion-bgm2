@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿肥日常 - 背景音樂</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #FFD166 0%, #78C6E7 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #5A5A5A;
+        }
+        
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 80%;
+        }
+        
+        h1 {
+            color: #FF7E67;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .music-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #FF7E67;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .controls {
+            margin: 20px 0;
+        }
+        
+        button {
+            background-color: #78C6E7;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 25px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+        
+        button:hover {
+            background-color: #FF7E67;
+            transform: scale(1.05);
+        }
+        
+        .volume-control {
+            margin: 20px 0;
+            width: 80%;
+        }
+        
+        .status {
+            margin-top: 20px;
+            font-style: italic;
+            color: #777;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="music-icon">🎵</div>
+        <h1>阿肥日常背景音樂</h1>
+        
+        <div class="controls">
+            <button id="playButton">播放音樂</button>
+            <button id="pauseButton">暫停音樂</button>
+        </div>
+        
+        <div class="volume-control">
+            <label for="volume">音量控制:</label>
+            <input type="range" id="volume" min="0" max="1" step="0.1" value="0.7">
+        </div>
+        
+        <div class="status" id="status">點擊播放按鈕開始音樂</div>
+        
+        <div class="footer">
+            <p>音樂載入可能需要一些時間，請耐心等候</p>
+        </div>
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="https://www.dropbox.com/scl/fi/70n7j9t0d14ch0fqfx6e1/.m4a?rlkey=6g9vnrtzzwls0bav2m6r8iwfb&st=77tix2e7&dl=1" type="audio/mp4">
+        您的瀏覽器不支持音頻元素。
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const audio = document.getElementById('backgroundMusic');
+            const playButton = document.getElementById('playButton');
+            const pauseButton = document.getElementById('pauseButton');
+            const volumeControl = document.getElementById('volume');
+            const status = document.getElementById('status');
+            
+            // 設置音量
+            audio.volume = volumeControl.value;
+            
+            // 音量控制
+            volumeControl.addEventListener('input', function() {
+                audio.volume = volumeControl.value;
+            });
+            
+            // 播放按鈕
+            playButton.addEventListener('click', function() {
+                audio.play()
+                    .then(() => {
+                        status.textContent = "音樂播放中...";
+                    })
+                    .catch(error => {
+                        status.textContent = "播放失敗: " + error.message;
+                        console.error("播放錯誤:", error);
+                    });
+            });
+            
+            // 暫停按鈕
+            pauseButton.addEventListener('click', function() {
+                audio.pause();
+                status.textContent = "音樂已暫停";
+            });
+            
+            // 嘗試自動播放（可能會被瀏覽器阻止）
+            const tryAutoPlay = () => {
+                audio.play()
+                    .then(() => {
+                        status.textContent = "音樂自動播放中...";
+                    })
+                    .catch(error => {
+                        status.textContent = "自動播放失敗，請手動點擊播放";
+                        console.log("自動播放被阻止，需要用戶交互:", error);
+                    });
+            };
+            
+            // 頁面載入後嘗試自動播放
+            setTimeout(tryAutoPlay, 1000);
+            
+            // 音頻載入事件
+            audio.addEventListener('loadeddata', function() {
+                status.textContent = "音樂載入完成，準備播放";
+            });
+            
+            audio.addEventListener('error', function() {
+                status.textContent = "音樂載入失敗，請檢查網路連接";
+            });
+        });
+    </script>
+</body>
+</html>
